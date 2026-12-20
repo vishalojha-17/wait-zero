@@ -4,6 +4,9 @@ const API = "http://localhost:5000/api";
 const businessTypes = ["Hotel", "Hospital", "Barber Shop"];
 
 export default function App() {
+
+  const API = import.meta.env.VITE_API_URL;
+
   const [tab, setTab] = useState("book");
   const [services, setServices] = useState({});
   const [form, setForm] = useState({
@@ -17,7 +20,7 @@ export default function App() {
   const [filter, setFilter] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/services`)
+    fetch(`${API}/api/services`)
       .then(r => r.json())
       .then(data => {
         setServices(data);
