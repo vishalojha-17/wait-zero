@@ -41,15 +41,24 @@ export default function App() {
     setMessage("");
     setTicket(null);
     try {
-      const response = await fetch(`${API}/tickets`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form)
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message);
-      setTicket(data);
-      setForm(old => ({ ...old, customerName: "", mobile: "" }));
+      const response = await fetch(`${API}/tokens`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(form),
+});
+
+const text = await response.text();
+let data;
+try {
+  data = JSON.parse(text);
+} catch {
+  throw new Error(`Server ne JSON nahi bheja (status ${response.status}). API URL ya route check karein.`);
+}
+
+if (!response.ok) throw new Error(data.message || "Token generate nahi hua");
+
+setTicket(data);
+setForm(old => ({ ...old, customerName: "", mobile: "" }));
     } catch (err) {
       setMessage(err.message || "Booking failed.");
     }
