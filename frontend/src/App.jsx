@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api";
 const businessTypes = ["Hotel", "Hospital", "Barber Shop"];
 
 export default function App() {
