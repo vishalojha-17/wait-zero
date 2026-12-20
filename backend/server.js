@@ -27,7 +27,7 @@ app.get("/api/services", (req, res) => {
 });
 
 // Create a customer token
-app.post("/api/tickets", async (req, res) => {
+app.post("/api/tokens", async (req, res) => {
   try {
     const { customerName, mobile, businessType, service } = req.body;
 
