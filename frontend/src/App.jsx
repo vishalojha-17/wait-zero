@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 
 const businessTypes = ["Hotel", "Hospital", "Barber Shop"];
+const API = "http://localhost:5000";
 
 export default function App() {
 
-  const API = import.meta.env.VITE_API_URL;
+  const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
   const [tab, setTab] = useState("book");
   const [services, setServices] = useState({});
@@ -41,7 +42,7 @@ export default function App() {
     setMessage("");
     setTicket(null);
     try {
-      const response = await fetch(`${API}/tokens`, {
+      const response = await fetch(`${API}/tickets`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(form),
